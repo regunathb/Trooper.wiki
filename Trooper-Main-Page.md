@@ -11,3 +11,5 @@ Trooper tries to take this a step ahead by creating an application runtime. An a
 Application developers may choose a profile suited for the app being built and leverage the various Trooper projects and API that integrate seamlessly with the runtime profiles.
 
 Trooper is not a Java module system like OSGi but provides simpler implementation of patterns and principles for building apps. It hopes to address the most common needs of custom-built application runtime containers.
+
+## High level design for Trooper
