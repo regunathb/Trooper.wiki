@@ -13,3 +13,4 @@ Application developers may choose a profile suited for the app being built and l
 Trooper is not a Java module system like OSGi but provides simpler implementation of patterns and principles for building apps. It hopes to address the most common needs of custom-built application runtime containers.
 
 ## High level design for Trooper
+![Trooper Design](https://github.com/regunathb/Trooper/blob/master/docs/Trooper%20design.png)
