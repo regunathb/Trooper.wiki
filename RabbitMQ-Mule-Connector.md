@@ -17,4 +17,22 @@ The "mule-transport-rabbitmq" Maven project under Trooper is a Rabbit MQ Mule Co
 Sample Mule configurations are explained here:
 
 ### Declaring a RabbitMQ Mule connector
-<script src="https://gist.github.com/3445862.js?file=Connector_Definition.xml"></script>
+```xml
+<rabbitmq:connector name="LocalhostRabbitMQConnector">
+    <spring:property name="host" value="localhost" />
+    <spring:property name="virtualHost" value="/" />
+    <spring:property name="port" value="5672" />
+    <spring:property name="username" value="guest" />
+    <spring:property name="password" value="guest" />
+    <spring:property name="retryPolicyTemplate">
+        <spring:bean
+            class="org.mule.modules.common.retry.policies.ExhaustingRetryPolicyTemplate">
+            <spring:property name="sleepTime" value="2000" />
+            <spring:property name="retryLimit" value="100" />
+        </spring:bean>
+        </spring:property>
+    <custom-exception-strategy class="org.trpr.platform.seda.impl.mule.exceptionhandling.ServiceExceptionStrategy">
+        <spring:property name="jmxNotificationDispatcher" ref="jmxNotificationBean"/>
+    </custom-exception-strategy>
+</rabbitmq:connector>
+```
