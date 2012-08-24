@@ -17,3 +17,4 @@ The "mule-transport-rabbitmq" Maven project under Trooper is a Rabbit MQ Mule Co
 Sample Mule configurations are explained here:
 
 ### Declaring a RabbitMQ Mule connector
+<script src="https://gist.github.com/3445862.js?file=Connector_Definition.xml"></script>
