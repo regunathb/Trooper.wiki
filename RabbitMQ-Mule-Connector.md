@@ -53,3 +53,6 @@ The following additional Spring properties are supported on this connector:
 ```xml
 <endpoint connector-ref="LocalhostRabbitMQConnector" name="GreetingInputEndpoint" address="amqp://myexchange:direct/?queue=greetingInput&amp;durable=true"/>
 ```
+### Features not (yet) supported or tested
+* Ability to participate in Mule transactions
+* One-off message requesting from queue using the transport
