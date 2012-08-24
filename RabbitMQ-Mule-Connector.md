@@ -36,3 +36,20 @@ Sample Mule configurations are explained here:
     </custom-exception-strategy>
 </rabbitmq:connector>
 ```
+The following additional Spring properties are supported on this connector:
+
+```xml
+    <spring:property name="durableMessageCommitCount" value="10" />
+    <spring:property name="prefetchCount" value="1" />
+    <spring:property name="requestHeartBeat" value="30" />
+```
+
+### Declaring end-points
+* Queue based end-point
+```xml
+<endpoint connector-ref="LocalhostRabbitMQConnector" name="GreetingInputEndpoint" address="amqp://myexchange:direct/?queue=greetingInput"/>
+```
+* Durable queue based end-point:
+```xml
+<endpoint connector-ref="LocalhostRabbitMQConnector" name="GreetingInputEndpoint" address="amqp://myexchange:direct/?queue=greetingInput&amp;durable=true"/>
+```
