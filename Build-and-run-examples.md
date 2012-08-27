@@ -80,9 +80,12 @@ mvn eclipse:eclipse
 ```
 
 A console based invocation of the sample might look like:
-`
-java -cp <runtime-core classpath> org.trpr.platform.servicefw.client.StandAloneServiceClient Trooper/examples/example-services/src/main/resources/external/bootstrap.xml greetingService org.trpr.example.model.service.greetingservice.GreetingServiceRequestXML org.trpr.example.model.service.greetingservice.GreetingServiceResponseXML Trooper/examples/example-services/src/test/resources/external/GreetingServiceRequest.xml
-`
+```xml
+java -cp <runtime-core classpath> org.trpr.platform.servicefw.client.StandAloneServiceClient 
+Trooper/examples/example-services/src/main/resources/external/bootstrap.xml greetingService 
+org.trpr.example.model.service.greetingservice.GreetingServiceRequestXML 
+org.trpr.example.model.service.greetingservice.GreetingServiceResponseXML Trooper/examples/example-services/src/test/resources/external/GreetingServiceRequest.xml
+```
 
 A successful execution will print the following on console:
 
@@ -97,3 +100,8 @@ A successful execution will print the following on console:
 *************************************************************************
 ```
 
+This runtime uses a "Spring Services" container as the component container and therefore builds up a Service profile on capabilities of the Basic profile described above. 
+
+The "Standalone service client" class used in this test launches the Service profile Trooper runtime and executes "GreetingService version 1.0" using the service request specified as runtime arguments. It also opens up the XML-serialized version of the service response in a suitable editor for viewing. It then shuts down the Service profile runtime. 
+
+Additionally, the console trace logs output from the "GreetingService version 1.0" that was executed.
