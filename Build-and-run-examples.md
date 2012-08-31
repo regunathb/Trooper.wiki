@@ -1,5 +1,13 @@
 Use the steps described here to build and run the Trooper examples:
 
+## A note on dependencies
+Certain Trooper profiles like the Orchestration profile depends on 3rd party libraries like Mule and RabbitMQ. Transitives dependencies from these libraries are available in different Maven repositories. It is therefore advisable to create/use a Maven users setting.xml. A sample with relevant repositories is available here : [Maven user settings ](https://github.com/regunathb/Trooper/blob/master/docs/settings.xml)
+
+### RabbitMQ install bundle
+Trooper uses RabbitMQ 2.8.x that in turn requires the Erlang R15B01 runtime. These may be downloaded from:
+* Erlang : [Erlang download](https://www.erlang-solutions.com/downloads/download-erlang-otp)
+* RabbitMQ :  [RabbitMQ 2.8.5 download](http://www.rabbitmq.com/releases/rabbitmq-server/v2.8.5/)
+
 ## Building Orchestration profile example
 
 The Orchestration profile example depends on a number of other Trooper projects. All dependencies are listed in the project's pom file. An easy-to-use build file that builds all dependencies is available as:
