@@ -18,10 +18,10 @@ examples/pom-examples-seda-with-dep.xml
 
 Use this pom file to build as follows:
 
-`
+```xml
 cd examples
 mvn clean install -f ./pom-examples-seda-with-dep.xml 
-`
+```
 
 This extract from the Maven Reactor build order lists dependencies among various modules. A description has been added for each of the modules to explain their purpose:
 ``` xml
