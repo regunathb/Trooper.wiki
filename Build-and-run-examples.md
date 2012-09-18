@@ -146,6 +146,12 @@ This runtime uses a "Spring Services" container as the component container and t
 
 The "Standalone service client" class used in this test launches the Service profile Trooper runtime and executes "GreetingService version 1.0" using the service request specified as runtime arguments. It also opens up the XML-serialized version of the service response in a suitable editor for viewing. It then shuts down the Service profile runtime. 
 
+Replace `GreetingServiceRequest.xml` with `GreetingServiceRequest.json` in the input for JSON request-response processing. 
+
+Sample requests are available here:
+* [Sample Greeting Service Request in XML ](https://github.com/regunathb/Trooper/blob/master/examples/example-services/src/test/resources/external/GreetingServiceRequest.xml)
+* [Sample Greeting Service Request in JSON](https://github.com/regunathb/Trooper/blob/master/examples/example-services/src/test/resources/external/GreetingServiceRequest.json)
+
 Additionally, the console trace logs output from the "GreetingService version 1.0" that was executed.
 
 ### Testing service chaining (Orchestration profile)
