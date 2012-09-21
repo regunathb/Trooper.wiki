@@ -220,7 +220,7 @@ The Seda client publishes 1000 messages each from 10 threads. Each message is an
 The console of the Orchestration profile runtime JVM displays logs from the execution of Greeting service and the Echo service.
 
 The Orchestration profile exposes an additional JMX MBean for collecting service invocation statistics and may be navigated to like : 
-`spring.application --> Trooper --> Service-Statistics --> ServiceStatisticsGatherer-Test Runtime`
+`spring.application --> Trooper --> Service-Statistics --> ServiceStatisticsGatherer-Test_Runtime`
 
 ### Testing batch jobs (Batch profile)
 
