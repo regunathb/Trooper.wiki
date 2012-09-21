@@ -259,5 +259,7 @@ The "Greeting Job" sample demonstrates reading, processing and writing(publishin
 
 The console of the Batch profile runtime JVM displays logs from the execution of Greeting job writer. Refer to the reader, processor and writer Java sources of the Greeting job for behavior details.
 
-The Batch profile exposes an additional JMX MBean for collecting batch execution statistics and interactive job execution and may be navigated to like : 
-`spring.application --> Trooper --> Batch-Statistics --> JobAdministrator-Test Runtime`
+The Batch profile exposes additional JMX MBeans for collecting batch execution statistics and interactive job execution and may be navigated to like : 
+`spring.application --> Trooper --> Batch-Management --> JobAdministrator-Test_Runtime`
+and
+`spring.application --> Trooper --> Batch-Management --> BatchExecutionMetrics-Test_Runtime`
