@@ -1,4 +1,4 @@
-Welcome to the Trooper wiki!
+Welcome to the Trooper design page. The design philosophy and approach is described here.
 
 ## Why Trooper?
 
