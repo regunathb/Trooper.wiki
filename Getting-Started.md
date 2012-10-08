@@ -3,7 +3,15 @@ This page is a quick introduction to get you started writing your application on
 A quick read of the [Trooper Design](https://github.com/regunathb/Trooper/wiki/Trooper-Design) approach is recommended in order to understand the notion of a Runtime Profile.
 
 # Choose a Trooper Runtime Profile for your app
-The Runtime Profile is simply a container for developing, testing and running an application component that may be stereotyped by the workload it handles - for e.g. a Batch job, a user interaction implemented as a Service or a Workflow comprising a number of stages.
+The Runtime Profile is simply a container for developing, testing and running application components that may be stereotyped by the workload it handles - for e.g. Batch jobs, user interactions implemented as  Services or Workflow comprising a number of stages. An application may comprise one or more Trooper runtime instances (independent JVMs) as described in the example below:
+
+## Example: Trooper runtime profiles for an eCommerce web-site
+
+Consider an e-Commerce web-site that broadly has the following types of work-loads:
+
+1. Scan newly added digital contents for products
+1. Index the digital content to create a Catalog of products, items
+1. API/Service for updating/retrieving items to/from the Catalog
 
 # Trooper Examples
 The [Trooper Examples](https://github.com/regunathb/Trooper/tree/master/examples) is a good place to start using Trooper. Examples are regularly being added to this code base. The following examples are available currently:
