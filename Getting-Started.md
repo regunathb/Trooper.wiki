@@ -13,6 +13,20 @@ Consider an e-Commerce web-site that broadly has the following types of work-loa
 1. Index the digital content to create a Catalog of products, items
 1. API/Service for updating/retrieving items to/from the Catalog
 
+Each of the above have distinctly different computational needs abstracted as follows:
+1. Scan - periodic and trigger based (cron say), asynchronous batch based work load
+1. Index - parse individual content and store it. May be executed asynchronously and in parallel, distributed for scaling
+1. API/Service - Synchronous request-response API that may be invoked natively or using a generic transport (XML or JSON over Http)
+
+Additionally, each of these runtimes may be further characterized by needs of High Availability, Throughput and Low Latency respectively.
+
+The eCommerce application's workloads may be mapped to the following Trooper runtime profiles:
+1. Scan - Batch profile with HA if required (see batch examples below)
+2. Index - Orchestration Profile (see service orchestration examples below)
+3. API/Search - Service Profile (see Simple Service example below)
+
+The application developer would therefore build 3 sub-systems, each on a distinct Trooper runtime profile. 
+
 # Trooper Examples
 The [Trooper Examples](https://github.com/regunathb/Trooper/tree/master/examples) is a good place to start using Trooper. Examples are regularly being added to this code base. The following examples are available currently:
 ## Simple examples
