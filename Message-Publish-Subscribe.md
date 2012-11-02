@@ -2,10 +2,11 @@ The Trooper RabbitMQ library provides a convenient way to perform simple publish
 
 ## Maven artifacts
 
-| _. GroupID/Org | _. ArtifactID/Name | _. Description |
-| org.trpr | platform-core | The small set of core classes common to all of Trooper.
-| org.trpr | platform-integration | APIs and interface definitions common to integration needs.
-| org.trpr | integration-rabbitmq | An implementation of the messaging integration API using RabbitMQ.
+| GroupID/Org | ArtifactID/Name | Description |
+|:------------|:----------------|:------------|
+| org.trpr    | platform-core   |     The small set of core classes common to all of Trooper.     
+| org.trpr    | platform-integration |    APIs and interface definitions common to integration needs.   
+| org.trpr    | integration-rabbitmq |     An implementation of the messaging integration API using RabbitMQ.     
 
 ## API Interface 
 
