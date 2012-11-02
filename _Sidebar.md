@@ -4,4 +4,4 @@
 * [[Trooper Design]]
 * [[Build and run examples]]
 * [[Trooper Libraries]]
-** [[Test]]
+* [[RabbitMQ Mule Connector]]
