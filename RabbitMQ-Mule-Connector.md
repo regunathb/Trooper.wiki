@@ -8,6 +8,13 @@ The "mule-transport-rabbitmq" Maven project under Trooper is a Rabbit MQ Mule Co
 * Configurability for: Durability, Message commit counts and Keep Alive
 * Ability to defer message consumption until the entire Mule Context is loaded : helps clean,controlled application startup.
 
+## Maven artifact
+This Maven artifact uses a naming convention that is consistent with other Mule transports. The naming is therefore devoid of any Trooper name elements.
+
+| GroupID/Org | ArtifactID/Name | Version |
+|:------------|:----------------|:------------|
+| org.mule.transports    | mule-transport-rabbitmq   |  2.2.1           
+
 ## Building the transport
 * git clone Trooper
 * cd to mule-transport-rabbitmq
