@@ -3,7 +3,7 @@ The Trooper RabbitMQ library provides a convenient way to perform simple publish
 ## Supported features
 * Publish/Consume String and Object messages - one in each call
 * Specify a number of queue configurations - publisher/consumer does round-robin among these configurations. Useful when multiple Rabbit hosts are configured for high-availability, higher throughput
-* Publish/Consume does retries in case of failures until all configurations are exhausted. Useful to provide guaranteed publish/consume on any of the available configured nodes
+* Publish/Consume does retries in case of failures until all configurations are exhausted. Useful to provide guaranteed publish/consume on any of the available configured Rabbit hosts
 
 ## Maven artifacts
 
@@ -36,21 +36,30 @@ The Spring XML beans to create and use the Publisher may be defined as:
 
 ```xml
 	<bean id="greetingMessagePublisher" class="org.trpr.platform.integration.impl.messaging.RabbitMQMessagePublisherImpl">
-		<property name="rabbitMQConfigurations">
-			<list>
-				<ref bean="greetingQueueConfiguration" />
-			</list>
-		</property>
-	</bean>		
-	<bean id="greetingQueueConfiguration" class="org.trpr.platform.integration.impl.messaging.RabbitMQConfiguration">
-        <property name="userName" value="guest" />
-        <property name="password" value="guest" />
-        <property name="hostName" value="localhost" />
-        <property name="virtualHost" value="/" />
-        <property name="exchangeName" value="myexchange" />
-		<property name="queueName" value="greetingInput" />
-		<property name="exchangeType" value="direct" />
-		<property name="routingKey" value="greetingInput" />
-        <property name="portNumber" value="5672" />
+	    <property name="rabbitMQConfigurations">
+	        <list>
+		    <ref bean="greetingLocalQueueConfiguration" />
+		    <ref bean="greetingRemoteQueueConfiguration" />
+		</list>
+	    </property>
+	</bean>	
+	
+	<bean id="greetingLocalQueueConfiguration" parent="commonQueueConfiguration">
+            <property name="hostName" value="localhost" />
+	</bean>
+
+	<bean id="greetingRemoteQueueConfiguration" parent="commonQueueConfiguration">
+            <property name="hostName" value="remotehost" />
+	</bean>
+
+	<bean id="commonQueueConfiguration" class="org.trpr.platform.integration.impl.messaging.RabbitMQConfiguration">
+            <property name="userName" value="guest" />
+            <property name="password" value="guest" />
+            <property name="virtualHost" value="/" />
+            <property name="exchangeName" value="myexchange" />
+	    <property name="queueName" value="greetingInput" />
+	    <property name="exchangeType" value="direct" />
+	    <property name="routingKey" value="greetingInput" />
+            <property name="portNumber" value="5672" />
 	</bean>
 ```
