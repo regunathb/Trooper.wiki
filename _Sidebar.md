@@ -3,5 +3,6 @@
 * [[Getting Started]]
 * [[Trooper Design]]
 * [[Build and run examples]]
-* [[Trooper Libraries]] 
+* [[Trooper Libraries]]
+
 ** [[RabbitMQ Mule Connector]]
