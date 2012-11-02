@@ -1,5 +1,10 @@
 The Trooper RabbitMQ library provides a convenient way to perform simple publish-subscribe operations. 
 
+## Supported features
+* Publish/Consume String and Object messages - one in each call
+* Specify a number of queue configurations - publisher/consumer does round-robin among these configurations. Useful when multiple Rabbit hosts are configured for high-availability, higher throughput
+* Publish/Consume does retries in case of failures until all configurations are exhausted. Useful to provide guaranteed publish/consume on any of the available configured nodes
+
 ## Maven artifacts
 
 | GroupID/Org | ArtifactID/Name | Description |
