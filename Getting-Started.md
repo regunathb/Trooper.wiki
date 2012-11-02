@@ -14,6 +14,7 @@ Consider an e-Commerce web-site that broadly has the following types of work-loa
 1. API/Service for updating/retrieving items to/from the Catalog
 
 Each of the above have distinctly different computational needs abstracted as follows:
+
 1. Scan - periodic and trigger based (cron say), asynchronous batch based work load
 1. Index - parse individual content and store it. May be executed asynchronously and in parallel, distributed for scaling
 1. API/Service - Synchronous request-response API that may be invoked natively or using a generic transport (XML or JSON over Http)
@@ -21,6 +22,7 @@ Each of the above have distinctly different computational needs abstracted as fo
 Additionally, each of these runtimes may be further characterized by needs of High Availability, Throughput and Low Latency respectively.
 
 The eCommerce application's workloads may be mapped to the following Trooper runtime profiles:
+
 1. Scan - Batch profile with HA if required (see batch examples below)
 2. Index - Orchestration Profile (see service orchestration examples below)
 3. API/Search - Service Profile (see Simple Service example below)
