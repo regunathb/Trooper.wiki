@@ -26,5 +26,53 @@ The persistence framework is designed using the following entities:
 * Criteria – Meta data container for the persistence call. Includes custom queries for data loading
 
 ## Code sample
+The most common usage of the persistence framework is via Spring dependency injection where Data sources, Persistence Providers, Handlers and their mappings to Persistent entities are configured. Code for invoking persistence operations are very straightforward as shown below:
+``` xml
+// create the PersistentEntity and populate attributes
+HBaseEarthling testEntity = new HBaseEarthling();
+testEntity.setName("Jone Doe");
+testEntity.setXXX(yyyy);
+.........
+// persist to the configured data store via the PersistenceManager
+persistenceManager.makePersistent(testEntity);
+```
+Sample Spring bean XML configuration is as shown below:
 
+```xml
+<!-- Mapping between PersistenceProvider and the PersistentEntity-->
+<bean id="hbasePersistenceManager" class="org.trpr.platform.core.impl.persistence.PersistenceManagerProvider">
+    <property name="providersForEntity">
+        <map>
+            <entry key="org.trpr.example.batch.hbase.test.entity.HBaseEarthling" value-ref="hbaseProvider" />
+        </map>
+    </property>
+    <property name="persistenceDelegate" ref="hbaseDelegate" />
+</bean>
+
+<!-- The PersistenceProvider bean declaration (Hbase in this case) -->
+<bean id="hbaseProvider" class="org.trpr.dataaccess.hbase.persistence.HBaseProvider">
+    <property name="handler" ref="hbaseHandler" />
+</bean>
+<!-- The PersistenceDelegate that does most of the provider's work -->
+<bean id="hbaseDelegate" class="org.trpr.platform.core.impl.persistence.PersistenceDelegate" />
+
+<!-- The PersistenceHandler that has configuration and behavior specific to the data store (HBase in this case)-->
+<bean id="hbaseHandler" class="org.trpr.dataaccess.hbase.persistence.HBaseHandler">
+    <!-- HBase configuration properties (org.apache.hadoop.conf.Configuration) -->
+    <property name="hbaseConfigProps">
+        <props>
+            <prop key="hbase.rootdir">hdfs://stage-pf4.nm.flipkart.com:8020/hbase</prop>
+            <prop key="hbase.master.port">60000</prop>
+            <prop key="hbase.zookeeper.quorum">stage-pf4.nm.flipkart.com:2181</prop>
+            <prop key="hbase.client.write.buffer">2097152</prop>
+        </props>
+    </property>
+    <!-- HBaseMappings information -->
+        <property name="hbaseMappings">
+            <list>
+                <value>hbase-earthling.hbase.xml</value>
+            </list>
+        </property>
+</bean>
+```
 ## Complete example
