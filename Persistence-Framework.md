@@ -80,3 +80,10 @@ Complete configuration and usage in a sample Trooper batch job is available here
 ```xml
 Trooper/examples/example-hbase/src/main/resources/external/hbaseTestTaskletJob/spring-batch-config.xml
 ```
+
+## Persistence Performance Metrics
+
+## Also See
+[[Persistence Sharding]]
+
+[[Persistence Providers]]
