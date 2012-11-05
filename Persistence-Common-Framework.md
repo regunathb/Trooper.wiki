@@ -68,11 +68,11 @@ Sample Spring bean XML configuration is as shown below:
         </props>
     </property>
     <!-- HBaseMappings information -->
-        <property name="hbaseMappings">
-            <list>
-                <value>hbase-earthling.hbase.xml</value>
-            </list>
-        </property>
+    <property name="hbaseMappings">
+        <list>
+            <value>hbase-earthling.hbase.xml</value>
+        </list>
+    </property>
 </bean>
 ```
 ## Working example
