@@ -7,6 +7,7 @@ The Trooper persistence framework and libraries abstract common functionalities 
 * Provide a number of useful features related to persistence:
     * Sharding i.e. distributing data across a number of data nodes
     * Performance metrics logging - ability to capture metrics for data read/write in production environments and when required.
+    * Transaction support in persistence calls to specific data stores. Currently the framework supports single schema transaction support for RDBMS persistence provider.
 
 ## Maven artifacts
 
@@ -16,6 +17,13 @@ The Trooper persistence framework and libraries abstract common functionalities 
 | org.trpr    | platform-core |    Core API for persistence and default implementations where relevant. Also includes features like sharding and mapping persistence entities to providers.   
 
 ## API Design
+The persistence framework is designed using the following entities:
+
+* Persistence manager – Primary interface to the persistence framework for all client calls
+* Persistence provider – Registered with the Persistence Manager and normally maps to one data store type – RDBMS, DFS etc.
+* Persistence handler – Registered with the Persistence Provider and implements the persistence calls.
+* Persistent entity – Any business entity that requires persistence
+* Criteria – Meta data container for the persistence call. Includes custom queries for data loading
 
 ## Code sample
 
