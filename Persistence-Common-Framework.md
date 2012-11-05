@@ -75,4 +75,8 @@ Sample Spring bean XML configuration is as shown below:
         </property>
 </bean>
 ```
-## Complete example
+## Working example
+Complete configuration and usage in a sample Trooper batch job is available here:
+```xml
+Trooper/examples/example-hbase/src/main/resources/external/hbaseTestTaskletJob/spring-batch-config.xml
+```
