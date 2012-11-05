@@ -67,4 +67,6 @@ The Spring XML beans to create and use the Publisher may be defined as:
 ```
 ## Working example
 Complete configuration and usage in a sample Trooper batch job is available here:
-`Trooper/examples/example-batch/src/main/resources/external/greetingWorkSchedulerJob/spring-batch-config.xml`
+`
+Trooper/examples/example-batch/src/main/resources/external/greetingWorkSchedulerJob/spring-batch-config.xml
+`
