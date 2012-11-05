@@ -27,14 +27,14 @@ Classes to publish and consume messages from RabbitMQ. Useful in batch environme
 <tr><td colspan="2"><b>Persistence</b></td></tr>
 
 <tr>
-<td nowrap>[[Common Framework]]</td>
+<td nowrap>[[Persistence Common Framework]]</td>
 <td>
 A design along the lines of JPA for performing CRUD (Create, Read, Update, Delete) operations on entities. Has been extended to non-RDBMS stores as well - Hadoop HBase for e.g.
 </td>
 </tr>
 
 <tr>
-<td nowrap>[[Sharding]]</td>
+<td nowrap>[[Persistence Sharding]]</td>
 <td>
 Implicit and application influenced sharding (i.e. distributing persistent data) support that extends equally across all [[Persistence Providers]]
 </td>
