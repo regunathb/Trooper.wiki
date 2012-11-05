@@ -29,7 +29,7 @@ Classes to publish and consume messages from RabbitMQ. Useful in batch environme
 <tr>
 <td nowrap>[[Persistence Common Framework]]</td>
 <td>
-A design along the lines of JPA for performing CRUD (Create, Read, Update, Delete) operations on entities. Has been extended to non-RDBMS stores as well - Hadoop HBase for e.g.
+An implementation along the lines of JPA for performing CRUD (Create, Read, Update, Delete) operations on entities. Has been extended to non-RDBMS stores as well - Hadoop HBase for e.g.
 </td>
 </tr>
 
