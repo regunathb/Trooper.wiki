@@ -82,7 +82,24 @@ Trooper/examples/example-hbase/src/main/resources/external/hbaseTestTaskletJob/s
 ```
 
 ## Persistence Performance Metrics
-All Persistence Provider implementations in Trooper expose on-demand performance metrics logging for the persistence API methods. 
+All Persistence Provider implementations in Trooper expose on-demand performance metrics logging for the persistence API methods. This is exposed via JMX where the elapsed time threshold can be specified and the handler logs metrics only for those calls that exceed the threshold. The JMX bean available with the above mentioned working example is:   
+
+`spring.application--> Trooper--> Performance-Metrics--> HBaseMetrics-Hbase_Test_Runtime--> TestHBaseOps-HbaseHandler`
+
+Performance metrics logging is implemented using Perf4J(http://perf4j.codehaus.org/). The Trooper metrics when parsed from logs using Perf4J Log parser produces an output like this:
+
+```xml
+$ java -jar perf4j-0.9.15.jar hbase-perf.rtf 
+
+Performance Statistics   2012-11-06 10:52:30 - 2012-11-06 10:53:00
+Tag                                                  Avg(ms)         Min         Max     Std Dev       Count
+HBaseHandler.findEntity                               1113.0          63        3213      1484.9           3
+
+Performance Statistics   2012-11-06 11:52:00 - 2012-11-06 11:52:30
+Tag                                                  Avg(ms)         Min         Max     Std Dev       Count
+HBaseHandler.findEntity                                731.3          37        2116       979.1           3
+
+```
 
 ## Also See
 [[Persistence Sharding]]
