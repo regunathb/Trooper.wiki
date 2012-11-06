@@ -89,7 +89,7 @@ All Persistence Provider implementations in Trooper expose on-demand performance
 Performance metrics logging is implemented using Perf4J(http://perf4j.codehaus.org/). The Trooper metrics when parsed from logs using Perf4J Log parser produces an output like this:
 
 ```xml
-$ java -jar perf4j-0.9.15.jar hbase-perf.rtf 
+$ java -jar perf4j-0.9.15.jar hbase-perf.log 
 
 Performance Statistics   2012-11-06 10:52:30 - 2012-11-06 10:53:00
 Tag                                                  Avg(ms)         Min         Max     Std Dev       Count
