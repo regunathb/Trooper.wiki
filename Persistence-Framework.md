@@ -82,6 +82,7 @@ Trooper/examples/example-hbase/src/main/resources/external/hbaseTestTaskletJob/s
 ```
 
 ## Persistence Performance Metrics
+All Persistence Provider implementations in Trooper expose on-demand performance metrics logging for the persistence API methods. 
 
 ## Also See
 [[Persistence Sharding]]
