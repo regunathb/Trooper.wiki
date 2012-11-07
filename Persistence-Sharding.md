@@ -81,7 +81,7 @@ The Spring beans configuration for data sources that map to logical shards is sh
     <constructor-arg ref=”shardDataSource_11”/>
 </bean>               
 ```
-### Configuring Persistence providers
+### Configuring Persistence providers & mapping to sharded data source, persistent entities
 This example uses the Trooper ORM (Object-Relational) Persistence Provider that is based on Hibernate. The Persistence Provider configuration that uses the above defined "shardedDataSource" bean is as follows:
 ```xml
 <bean id="ormPersistenceManager" class="org.trpr.platform.core.impl.persistence.PersistenceManagerProvider">
@@ -115,5 +115,34 @@ This example uses the Trooper ORM (Object-Relational) Persistence Provider that 
 	</list>
     </property>
     ...... <!-- Define other properties for the session factory -->
-</bean>	
+</bean>
+	
+<!-- TX related beans for the RDBMS -->    
+<bean id="ormTransactionManager" class="org.springframework.orm.hibernate3.HibernateTransactionManager">
+    <property name="sessionFactory" ref="sessionFactory"/>
+</bean>
+<bean id="ormTransactionInterceptor" class='org.springframework.transaction.interceptor.TransactionInterceptor'>
+    <property name="transactionManager">
+        <ref bean="transactionManager" />
+    </property>
+    <property name="transactionAttributeSource">
+        <ref bean="transactionAttributeSource" />
+    </property>
+</bean>
+<bean id="transactionAttributeSource"
+        class="org.springframework.transaction.annotation.AnnotationTransactionAttributeSource"/>    
+<!-- The auto proxy creator for transaction-enabling specified beans -->
+<bean class="org.springframework.aop.framework.autoproxy.BeanNameAutoProxyCreator">
+    <property name="beanNames">
+        <list>
+            <value>persistenceDelegate</value>
+        </list>
+    </property>
+    <property name="interceptorNames">
+        <list>
+            <value>transactionInterceptor</value>
+        </list>
+    </property>
+    <property name='proxyTargetClass' value="true" />
+</bean> 
 ```
