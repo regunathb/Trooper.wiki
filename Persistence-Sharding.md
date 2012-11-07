@@ -147,7 +147,7 @@ This example uses the Trooper ORM (Object-Relational) Persistence Provider that 
     <property name='proxyTargetClass' value="true" />
 </bean> 
 ```
-### Invoking persistence API for storing into shards
+### Invoking persistence API for storing data in shards
 The Persistence API methods for storing either sharded or non-sharded entities are the same. Sample below:
 ``` xml
 // create the PersistentEntity and populate attributes
@@ -158,3 +158,12 @@ testEntity.setXXX(yyyy);
 // persist to the configured data store via the PersistenceManager. Notice use of the sharded ShardedEarthling type that was created above
 persistenceManager.makePersistent(new ShardedEarthling(testEntity));
 ``` 
+
+## Maven artifacts
+The following Maven artifacts are used in example configurations described earlier on this page. The RDBMS(ORM) provider is used for persisting data into RDBMS shards.
+
+| GroupID/Org | ArtifactID/Name | Description |
+|:------------|:----------------|:------------|
+| org.trpr    | platform-model   |     XML schema project that defines common data types/structures      
+| org.trpr    | platform-core |    Core API for persistence and default implementations where relevant. Also includes features like sharding and mapping persistence entities to providers.
+| org.trpr    | dataaccess-orm   |     RDBMS persistence provider built over Hibernate ORM library
