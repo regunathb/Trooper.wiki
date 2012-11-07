@@ -23,7 +23,7 @@ public interface ShardedEntity {
     public String getShardHint();
 }
 ```
-A sample implementation of the same could be:
+A sample implementation of this interface:
 ```xml
 public class ShardedEarthling extends PersistentEntity implements ShardedEntity {
     private Earthling earthing;
@@ -36,4 +36,30 @@ public class ShardedEarthling extends PersistentEntity implements ShardedEntity 
         return String.valueOf(this.earthling.getDateOfBirth().get(Calendar.MONTH));
     }
 }
+```
+### Configuring Data sources
+The Spring beans configuration for data sources that map to logical shards is shown below:
+```xml
+<bean id="shardedDataSource" class="org.trpr.dataaccess.orm.ShardRoutingDataSource">  
+    <property name="targetDataSources">
+        <map>
+            <!-- One entry for each possible shard hint, 12 in total i.e. one per month -->
+            <entry key="00" value-ref="shardDataSource_00_proxy"/>
+            <entry key="01" value-ref="shardDataSource_01_proxy"/>
+            . . . . . . . 
+            <entry key="11" value-ref="shardDataSource_11_proxy"/>
+        </map>
+    </property>
+    <property name="defaultTargetDataSource" ref="shardDataSource_00_proxy"/>
+</bean>
+<bean id="parentDataSource" class="org com.mchange.v2.c3p0.ComboPooledDataSource" destroy-method="close">
+    <property name="driverClass" value="com.mysql.jdbc.Driver" />
+    <property name="user" value="dbuser" />
+    <property name="password" value="secret" />
+    ......... <!-- other data source params except "url"-->
+</bean> 
+<bean id="shardDataSource_00" parent="parentDataSource"><property name="url" value="jdbc:mysql://host0:3306/test"/></bean>
+<bean id="shardDataSource_01" parent="parentDataSource"><property name="url" value="jdbc:mysql://host1:3306/test"/></bean>
+. . . . . . . . . 
+<bean id="shardDataSource_11" parent="parentDataSource"><property name="url" value="jdbc:mysql://host11:3306/test"/></bean>               
 ```
