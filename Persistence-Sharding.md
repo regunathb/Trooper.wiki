@@ -14,6 +14,7 @@ In order to use sharding, an application will need to do the following:
 * Implement sharding API call-back methods and(or) extend/use existing classes
 * Configure data sources (or) wrappers that map to application shard hints
 * Configure Persistence Providers and their mapping to data sources, persistent entities
+* Invoke the standard persistence API
 
 The following sections explain the above using examples:
 ### Implementing sharding API call-back methods
@@ -146,3 +147,14 @@ This example uses the Trooper ORM (Object-Relational) Persistence Provider that 
     <property name='proxyTargetClass' value="true" />
 </bean> 
 ```
+### Invoking persistence API for storing into shards
+The Persistence API methods for storing either sharded or non-sharded entities are the same. Sample below:
+``` xml
+// create the PersistentEntity and populate attributes
+Earthling testEntity = new Earthling();
+testEntity.setName("Jone Doe");
+testEntity.setXXX(yyyy);
+.........
+// persist to the configured data store via the PersistenceManager. Notice use of the sharded ShardedEarthling type that was created above
+persistenceManager.makePersistent(new ShardedEarthling(testEntity));
+``` 
