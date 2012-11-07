@@ -81,3 +81,39 @@ The Spring beans configuration for data sources that map to logical shards is sh
     <constructor-arg ref=”shardDataSource_11”/>
 </bean>               
 ```
+### Configuring Persistence providers
+This example uses the Trooper ORM (Object-Relational) Persistence Provider that is based on Hibernate. The Persistence Provider configuration that uses the above defined "shardedDataSource" bean is as follows:
+```xml
+<bean id="ormPersistenceManager" class="org.trpr.platform.core.impl.persistence.PersistenceManagerProvider">
+    <property name="providersForEntity">
+        <map>
+            <entry key="org.trpr.example...ShardedEarthling" value-ref="ormProvider" />
+        </map>
+    </property>
+    <property name="persistenceDelegate" ref="persistenceDelegate" />
+</bean>
+<!-- The PersistenceProvider bean declaration (RDBMS in this case) -->
+<bean id="ormProvider" class="org.trpr.dataaccess.RDBMSProvider">
+    <property name="handler" ref="ormHandler" />
+</bean>
+<!-- The PersistenceDelegate that does most of the provider's work -->
+<bean id="persistenceDelegate" class="org.trpr.platform.core.impl.persistence.PersistenceDelegate" />
+<!-- The Hibernate ORM persistence handler -->
+<bean id="ormHandler" class="org.trpr.dataaccess.orm.handler.HibernateHandler">
+    <property name="template" ref="hibernateTemplate" />
+</bean>
+<!-- The Hibernate template declaration -->
+<bean id="hibernateTemplate" class="org.springframework.orm.hibernate3.HibernateTemplate">
+    <property name="sessionFactory" ref="sessionFactory"></property>
+</bean>	
+<!-- The Hibernate session factory bean -->
+<bean id="sessionFactory" class="org.springframework.orm.hibernate3.LocalSessionFactoryBean">
+    <property name="dataSource" ref="shardedDataSource" />
+    <property name="mappingResources">
+        <list>
+            <value>packaged/hibernate/sample/Earthling.hbm.xml</value>
+	</list>
+    </property>
+    ...... <!-- Define other properties for the session factory -->
+</bean>	
+```
