@@ -13,6 +13,7 @@ Using sharding in Trooper is intended to be made easy, especially when you use i
 In order to use sharding, an application will need to do the following:
 * Implement sharding API call-back methods and(or) extend/use existing classes
 * Configure data sources (or) wrappers that map to application shard hints
+* Configure Persistence Providers and their mapping to data sources, persistent entities
 
 The following sections explain the above using examples:
 ### Implementing sharding API call-back methods
@@ -40,6 +41,7 @@ public class ShardedEarthling extends PersistentEntity implements ShardedEntity 
 ### Configuring Data sources
 The Spring beans configuration for data sources that map to logical shards is shown below:
 ```xml
+<!-- Define the shard routing data source -->
 <bean id="shardedDataSource" class="org.trpr.dataaccess.orm.ShardRoutingDataSource">  
     <property name="targetDataSources">
         <map>
@@ -52,14 +54,30 @@ The Spring beans configuration for data sources that map to logical shards is sh
     </property>
     <property name="defaultTargetDataSource" ref="shardDataSource_00_proxy"/>
 </bean>
+
+<!-- Define the parent data source, minus the URL param -->
 <bean id="parentDataSource" class="org com.mchange.v2.c3p0.ComboPooledDataSource" destroy-method="close">
     <property name="driverClass" value="com.mysql.jdbc.Driver" />
     <property name="user" value="dbuser" />
     <property name="password" value="secret" />
     ......... <!-- other data source params except "url"-->
 </bean> 
+
+<!-- Define the various physical shard data sources -->
 <bean id="shardDataSource_00" parent="parentDataSource"><property name="url" value="jdbc:mysql://host0:3306/test"/></bean>
 <bean id="shardDataSource_01" parent="parentDataSource"><property name="url" value="jdbc:mysql://host1:3306/test"/></bean>
 . . . . . . . . . 
-<bean id="shardDataSource_11" parent="parentDataSource"><property name="url" value="jdbc:mysql://host11:3306/test"/></bean>               
+<bean id="shardDataSource_11" parent="parentDataSource"><property name="url" value="jdbc:mysql://host11:3306/test"/></bean>
+
+<!-- Define transactional proxies around shard data sources -->
+<bean id="shardDataSource_00_proxy" class=" org.springframework.jdbc.datasource.TransactionAwareDataSourceProxy">
+    <constructor-arg ref=”shardDataSource_00”/>
+</bean>
+<bean id="shardDataSource_01_proxy" class=" org.springframework.jdbc.datasource.TransactionAwareDataSourceProxy">
+    <constructor-arg ref=”shardDataSource_01”/>
+</bean>
+. . . . . . . . . . . 
+<bean id="shardDataSource_11_proxy" class=" org.springframework.jdbc.datasource.TransactionAwareDataSourceProxy">
+    <constructor-arg ref=”shardDataSource_11”/>
+</bean>               
 ```
