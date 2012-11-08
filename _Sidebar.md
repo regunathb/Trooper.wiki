@@ -6,5 +6,6 @@
 * [[Trooper Libraries]]
     * [[RabbitMQ Mule Connector]]
     * [[Message Publish Subscribe]]
-    * Persistence
+    * <b>Persistence<b>
         * [[Persistence Framework]]
+        * [[Persistence Sharding]]
