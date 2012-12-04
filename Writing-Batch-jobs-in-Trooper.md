@@ -36,6 +36,11 @@ Use `org.trpr.platform.batch.impl.spring.job.ha.HABatchJob` instead of `org.trpr
     </property>
 </bean>
 ```
-The complete example is available here : `Trooper/examples/example-batch-HA/src/main/resources/external/shellTaskletsJobHA/spring-batch-config.xml` under Trooper batch examples.
+The complete example is available under Trooper batch examples here : 
+```xml
+Trooper/examples/example-batch-HA/src/main/resources/external/shellTaskletsJobHA/spring-batch-config.xml
+``` 
+
+Leader Election among all running batch instances for a batch job is done on the job property `jobShard`. When not specified, the property `jobName` is used instead. jobShard may be used to partition execution within batch jobs - for e.g. value mapped to "Apparel" as one shard in a batch instance and "Mobile" in another. The Job name is used when shard name is not specified, implying that distribution/partitioning is at the job level (as shown in the example above).
 
 ### Batched Partition Reader
