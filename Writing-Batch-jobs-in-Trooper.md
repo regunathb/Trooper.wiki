@@ -1,3 +1,6 @@
+_**This page is under construction**_
+***
+
 This page describes features of the Trooper Batch Profile and steps to develop, deploy and manage batch jobs using it.
 
 ## Trooper Batch Profile
@@ -32,6 +35,11 @@ Trooper implements job isolation by adopting the following approaches to configu
 A complete example is available here : [Shell Tasklet Job](https://github.com/regunathb/Trooper/blob/master/examples/example-batch/src/main/resources/external/shellTaskletsJob/spring-batch-config.xml)
 
 ### Testing a batch job
+The Trooper Batch runtime provides a convenient way to test batch jobs. This is useful during development when one needs to make changes and run the job repeatedly a number of times. Waiting for cron triggers to fire (default behavior for deployment in test and production environments) can be frustrating.
+The required behavior is to be able to trigger execution of a job, independent of the configured cron trigger. This can be achieved in two ways:
+
+* **During Development/Unit Testing** : 
+* **Out of turn execution post deployment** : 
 
 ### Trooper batch Web console
 
