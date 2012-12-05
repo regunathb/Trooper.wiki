@@ -38,10 +38,13 @@ A complete example is available here : [Shell Tasklet Job](https://github.com/re
 The Trooper Batch runtime provides a convenient way to test batch jobs. This is useful during development when one needs to make changes and run the job repeatedly a number of times. Waiting for cron triggers to fire (default behavior for deployment in test and production environments) can be frustrating.
 The required behavior is to be able to trigger execution of a job, independent of the configured cron trigger. This can be achieved in two ways:
 
-* **During Development/Unit Testing** : 
-* **Out of turn execution post deployment** : 
+* **During Development/Unit Testing** : The batch job test client may be used during development. The use of this client and the standard way using triggers is explained in section "Testing batch jobs (Batch profile)" in [[Build and run examples]]
+
+* **Out of turn execution post deployment** : The [[Trooper batch Web console]] provides a UI to trigger job execution as shown below:
+![Manual Job Triggering](https://github.com/regunathb/Trooper/raw/master/docs/Job%20launch.png)
 
 ### Trooper batch Web console
+The [[Trooper batch Web console]] is a web-based console available to primarily monitor job executions. It also provides ability to manually trigger deployed jobs. Note that this console is available only when the Trooper runtime is started in `server` mode in `bootstrap.xml`.
 
 ## Useful Batch libraries
 The Batch libraries include implementations of design patterns, wrappers/extensions over existing Trooper and other 3rd party libraries that may be used in application batch jobs. Here is a list of such libraries:
