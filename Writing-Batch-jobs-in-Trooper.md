@@ -27,7 +27,7 @@ Trooper implements job isolation by adopting the following approaches to configu
         </map>
     </property>
 </bean>
-```  
+```
 
 A complete example is available here : [Shell Tasklet Job](https://github.com/regunathb/Trooper/blob/master/examples/example-batch/src/main/resources/external/shellTaskletsJob/spring-batch-config.xml)
 
@@ -38,6 +38,7 @@ The Batch libraries include implementations of design patterns, wrappers/extensi
 Batch jobs written on the Trooper runtime may be scheduled for distributed execution on a number of identical batch nodes, all hosting the same set of deployed jobs. This ability of distributed execution significantly enhances Availability and Scalability of the batch jobs. The Trooper HA batch job wrapper is non-intrusive and uses the NetFlix Curator library (https://github.com/Netflix/curator) to perform "Leader Election" - a reference implementation of an Apache ZooKeeper recipe. The batch job developer is shielded from this complexity and is required to do the following steps to run jobs in distributed mode:
 
 * Add Maven dependency to the Trooper batch HA module:
+
 ```xml
 <dependency>
     <groupId>org.trpr</groupId>
@@ -45,8 +46,10 @@ Batch jobs written on the Trooper runtime may be scheduled for distributed execu
     <version>1.0-SNAPSHOT</version>
 </dependency>
 ```
+
 * Configure the HABatchJob job wrapper in the job declaration
 Use `org.trpr.platform.batch.impl.spring.job.ha.HABatchJob` instead of `org.trpr.platform.batch.impl.spring.job.BatchJob` in declaring the job detail bean as shown in the example below:
+
 ```xml
 <bean name="shellJobDetailBean" class="org.springframework.scheduling.quartz.JobDetailBean">
     <property name="jobClass" value="org.trpr.platform.batch.impl.spring.job.ha.HABatchJob" />
@@ -64,7 +67,9 @@ Use `org.trpr.platform.batch.impl.spring.job.ha.HABatchJob` instead of `org.trpr
     <property name="zkConnectString" value="stage-flo-zk1.nm.flipkart.com:2181" />
 </bean>
 ```
+
 The complete example is available under Trooper batch examples here : 
+
 ```xml
 Trooper/examples/example-batch-HA/src/main/resources/external/shellTaskletsJobHA/spring-batch-config.xml
 ``` 
