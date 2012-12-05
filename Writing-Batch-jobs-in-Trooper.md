@@ -7,7 +7,31 @@ Batch is one of the supported runtime profiles in Trooper. This means the follow
 * Compile-and-run support for all batch profile features - does not require any packaging for deployment and testing thereby saving development time, providing for easier debugging (via standard break-points in IDEs)  
 * Implementation of Convention-Over-Configuration practices to ease development, deployment
 
-##Useful Batch libraries
+### Implement and configure a batch job
+Trooper batch profile builds on the capabilities of Spring Batch (http://static.springsource.org/spring-batch/). All batch jobs and its sub-components written in Trooper therefore implement Spring Batch interfaces. Refer to the excellent documentation here (http://static.springsource.org/spring-batch/reference/html/index.html) to understand job design and the options to implement one. 
+
+Trooper implements job isolation by adopting the following approaches to configuration :
+* Each batch job's configuration files are created in a separate folder under `/resources/external` as `/resources/external/shellTaskletsJob` for example.
+* Each batch job and its set of dependent Spring beans are defined in a file by name `spring-batch-config.xml` as `/resources/external/shellTaskletsJob/spring-batch-config.xml` . This is the entry XML and may in turn import other Spring bean XML files as required. 
+* Define the job details beans linking the Quartz trigger and the batch job implementation using the Spring JobDetail and Trooper BatchJob as shown below:
+
+```xml
+<bean name="shellJobDetailBean" class="org.springframework.scheduling.quartz.JobDetailBean">
+    <property name="jobClass" value="org.trpr.platform.batch.impl.spring.job.BatchJob" />
+    <property name="group" value="sample-batch" />
+    <property name="jobDataAsMap">
+        <map>
+            <entry key="jobName" value-ref="shellTaskletsJob" />
+            <entry key="jobLocator" value-ref="jobRepository" />
+            <entry key="jobLauncher" value-ref="jobLauncher" />
+        </map>
+    </property>
+</bean>
+```  
+
+A complete example is available here : [Shell Tasklet Job](https://github.com/regunathb/Trooper/blob/master/examples/example-batch/src/main/resources/external/shellTaskletsJob/spring-batch-config.xml)
+
+## Useful Batch libraries
 The Batch libraries include implementations of design patterns, wrappers/extensions over existing Trooper and other 3rd party libraries that may be used in application batch jobs. Here is a list of such libraries:
 
 ### High Availability wrapper
@@ -25,15 +49,19 @@ Batch jobs written on the Trooper runtime may be scheduled for distributed execu
 Use `org.trpr.platform.batch.impl.spring.job.ha.HABatchJob` instead of `org.trpr.platform.batch.impl.spring.job.BatchJob` in declaring the job detail bean as shown in the example below:
 ```xml
 <bean name="shellJobDetailBean" class="org.springframework.scheduling.quartz.JobDetailBean">
-    <property name="jobClass" value="org.trpr.platform.batch.impl.spring.job.BatchJob" />
+    <property name="jobClass" value="org.trpr.platform.batch.impl.spring.job.ha.HABatchJob" />
     <property name="group" value="sample-batch" />
     <property name="jobDataAsMap">
         <map>
-            <entry key="jobName" value-ref="shellTaskletsJob" />
+            <entry key="jobName" value-ref="shellTaskletsJobHA" />
             <entry key="jobLocator" value-ref="jobRepository" />
             <entry key="jobLauncher" value-ref="jobLauncher" />
+            <entry key="curatorClient" value-ref="curatorClient" />
         </map>
     </property>
+</bean>	
+<bean id="curatorClient" class="org.trpr.platform.batch.impl.spring.job.ha.CuratorClientFactory">
+    <property name="zkConnectString" value="stage-flo-zk1.nm.flipkart.com:2181" />
 </bean>
 ```
 The complete example is available under Trooper batch examples here : 
