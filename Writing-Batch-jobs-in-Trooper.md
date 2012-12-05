@@ -31,6 +31,10 @@ Trooper implements job isolation by adopting the following approaches to configu
 
 A complete example is available here : [Shell Tasklet Job](https://github.com/regunathb/Trooper/blob/master/examples/example-batch/src/main/resources/external/shellTaskletsJob/spring-batch-config.xml)
 
+### Testing a batch job
+
+### Trooper batch Web console
+
 ## Useful Batch libraries
 The Batch libraries include implementations of design patterns, wrappers/extensions over existing Trooper and other 3rd party libraries that may be used in application batch jobs. Here is a list of such libraries:
 
