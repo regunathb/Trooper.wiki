@@ -36,5 +36,11 @@ The features available on this console as illustrated on this page:
 * The Step execution details page displays history and details of step execution for individual jobs.
 ![Step Execution](https://github.com/regunathb/Trooper/raw/master/docs/Step%20execution.png)
 
-* The Failed job execution page displays details of failed executions for individual jobs.
+* The Failed Job execution page displays details of failed job executions for individual jobs.
 ![Failed Job Execution](https://github.com/regunathb/Trooper/raw/master/docs/Failed%20Job%20execution.png)
+
+* The Failed Step execution page displays details of failed step executions for individual jobs.
+![Failed Step Execution](https://github.com/regunathb/Trooper/raw/master/docs/Failed%20step.png)
+
+* The Failed Step Partition page displays details of failed step partitions for individual jobs.
+![Failed Step Partitions](https://github.com/regunathb/Trooper/raw/master/docs/Failed%20step%20partition.png)
