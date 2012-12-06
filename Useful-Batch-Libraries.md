@@ -34,12 +34,35 @@ Use `org.trpr.platform.batch.impl.spring.job.ha.HABatchJob` instead of `org.trpr
 </bean>
 ```
 
-The complete example is available under Trooper batch examples here : 
+The complete batch HA example is available under Trooper batch examples as [ShellTaskletsJobHA](https://github.com/regunathb/Trooper/blob/master/examples/example-batch-HA/src/main/resources/external/shellTaskletsJobHA/spring-batch-config.xml) : 
 
 ```xml
 Trooper/examples/example-batch-HA/src/main/resources/external/shellTaskletsJobHA/spring-batch-config.xml
-``` 
+```
 
 Leader Election among all running batch instances for a batch job is done on the job property `jobShard`. When not specified, the property `jobName` is used instead. jobShard may be used to partition execution within batch jobs - for e.g. value mapped to "Apparel" as one shard in a batch instance and "Mobile" in another. The Job name is used when shard name is not specified, implying that distribution/partitioning is at the job level (as shown in the example above).
 
 ### Batched Partition Reader
+The Spring Batch Reader interfaces described here : http://static.springsource.org/spring-batch/reference/html/readersAndWriters.html retrieve/create work for Processor and Writer implementations. The existing interfaces are quite suitable for single item reading - either individual or as a stream. The support for partitions enhances this somewhat. Multi-threaded partition readers are not directly supported, especially the ability to read items in batch from certain sources - for example a RPC or service call for N data records.
+The Trooper Batched Partition Reader implements batch based reading using the "Composite" Design Pattern. It leverages Spring Batch multi-threaded Task executor (if configured) to perform parallel batch reads of each partition. The Trooper batch `CompositeItemStreamReader` is interface compatible with the Spring `ItemStream` and `ItemReader` interfaces. 
+A sample configuration of the composite reader is shown below :
+
+```xml
+<batch:step id="step1" xmlns="http://www.springframework.org/schema/batch">
+    <batch:tasklet task-executor="greetingJobTaskExecutor">
+        <batch:chunk reader="compositeGreetingDataReader" processor="compositeGreetingDataProcessor"  writer="compositeGreetingDataWriter" commit-interval="10"/>
+    </batch:tasklet>
+</batch:step>		
+<bean id="compositeGreetingDataReader" class="org.trpr.platform.batch.impl.spring.reader.CompositeItemStreamReader">
+    <constructor-arg><ref bean="greetingDataReader"/></constructor-arg>
+</bean>	
+<bean id="greetingDataReader" class="org.trpr.example.batch.greeting.reader.GreetingJobReader">
+    <property name="batchSize" value="1000" />
+</bean>	
+```
+
+The complete batch partitioned reader example is available under Trooper batch examples as [GreetingJob](https://github.com/regunathb/Trooper/blob/master/examples/example-batch/src/main/resources/external/greetingWorkSchedulerJob/spring-batch-config.xml) : 
+
+```xml
+Trooper/examples/example-batch/src/main/resources/external/greetingWorkSchedulerJob/spring-batch-config.xml
+```
