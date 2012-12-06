@@ -41,7 +41,7 @@ The required behavior is to be able to trigger execution of a job, independent o
 ![Manual Job Triggering](https://github.com/regunathb/Trooper/raw/master/docs/Job%20launch.png)
 
 ### Trooper Batch Web Console
-The [[Trooper Batch Web Console]] is a web-based console available to primarily monitor job executions. It also provides ability to manually trigger deployed jobs. Note that this console is available only when the Trooper runtime is started in `server` mode in `bootstrap.xml`.
+The [[Trooper Batch Web Console]] is a web-based console available to primarily monitor job executions. It also provides ability to manually trigger deployed jobs. Note that this console is enabled only when the Trooper runtime is started in `server` mode in `bootstrap.xml`.
 
 ### Useful Batch Libraries
 The [[Useful Batch Libraries]] is a collection of libraries for developing distributed, scalable and highly available batch jobs. These libraries usually extend standard Spring Batch interfaces in order to maintain interface compatibility and permit the implementations to be injected into Spring Batch framework classes.
