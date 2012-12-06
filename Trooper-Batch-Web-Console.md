@@ -35,3 +35,6 @@ The features available on this console as illustrated on this page:
 
 * The Step execution details page displays history and details of step execution for individual jobs.
 ![Step Execution](https://github.com/regunathb/Trooper/raw/master/docs/Step%20execution.png)
+
+* The Failed job execution page displays details of failed executions for individual jobs.
+![Failed Job Execution](https://github.com/regunathb/Trooper/raw/master/docs/Failed%20Job%20execution.png)
