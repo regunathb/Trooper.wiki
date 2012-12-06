@@ -29,3 +29,9 @@ The features available on this console as illustrated on this page:
 
 * The Job executions listing page lists executions of individual jobs.
 ![Job Executions](https://github.com/regunathb/Trooper/raw/master/docs/Job%20and%20job%20executions.png)
+
+* The Job execution detail page displays step executions of individual jobs.
+![Job Execution By Step](https://github.com/regunathb/Trooper/raw/master/docs/Job%20execution%20by%20step.png)
+
+* The Step execution details page displays history and details of step execution for individual jobs.
+![Step Execution](https://github.com/regunathb/Trooper/raw/master/docs/Step%20execution.png)
