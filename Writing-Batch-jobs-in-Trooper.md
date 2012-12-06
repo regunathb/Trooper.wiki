@@ -1,5 +1,3 @@
-_**This page is under construction**_
-***
 
 This page describes features of the Trooper Batch Profile and steps to develop, deploy and manage batch jobs using it.
 
