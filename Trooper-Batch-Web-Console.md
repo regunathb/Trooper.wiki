@@ -16,7 +16,7 @@ The Trooper Batch Web Console is a web-based console available to primarily moni
 </beans>
 ```
 
-The features available on this console as illustrated on this page:
+The features available on this console as illustrated on this page. Data from each of these pages is available in JSON format by appending `.json` to the end of the URL.
 
 * The home page of the web-console is available at `http://<server host>:8182` when the Trooper Batch profile runtime is started.
 ![Console Home Page](https://github.com/regunathb/Trooper/raw/master/docs/Batch%20web%20console%20home.png)
@@ -39,8 +39,8 @@ The features available on this console as illustrated on this page:
 * The Failed Job execution page displays details of failed job executions for individual jobs.
 ![Failed Job Execution](https://github.com/regunathb/Trooper/raw/master/docs/Failed%20Job%20execution.png)
 
-* The Failed Step execution page displays details of failed step executions for individual jobs.
+* The Failed Step execution page displays details of failed step executions for individual jobs. Stack trace of the exception that caused the failure is also displayed.
 ![Failed Step Execution](https://github.com/regunathb/Trooper/raw/master/docs/Failed%20step.png)
 
-* The Failed Step Partition page displays details of failed step partitions for individual jobs.
+* The Failed Step Partition page displays details of failed step partitions for individual jobs. Stack trace of the exception that caused the failure is also displayed.
 ![Failed Step Partitions](https://github.com/regunathb/Trooper/raw/master/docs/Failed%20step%20partition.png)
