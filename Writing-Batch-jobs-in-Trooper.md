@@ -40,8 +40,8 @@ The required behavior is to be able to trigger execution of a job, independent o
 
 * **During Development/Unit Testing** : The batch job test client may be used during development. The use of this client and the standard way using triggers is explained in section "Testing batch jobs (Batch profile)" in [[Build and run examples]]
 
-* **Out of turn execution post deployment** : The [[Trooper batch Web console]] provides a UI to trigger job execution as shown below:
+* **Out of turn execution post deployment** : The [[Trooper Batch Web Console]] provides a UI to trigger job execution as shown below:
 ![Manual Job Triggering](https://github.com/regunathb/Trooper/raw/master/docs/Job%20launch.png)
 
-### Trooper batch Web console
-The [[Trooper batch Web console]] is a web-based console available to primarily monitor job executions. It also provides ability to manually trigger deployed jobs. Note that this console is available only when the Trooper runtime is started in `server` mode in `bootstrap.xml`.
+### Trooper Batch Web Console
+The [[Trooper Batch Web Console]] is a web-based console available to primarily monitor job executions. It also provides ability to manually trigger deployed jobs. Note that this console is available only when the Trooper runtime is started in `server` mode in `bootstrap.xml`.
