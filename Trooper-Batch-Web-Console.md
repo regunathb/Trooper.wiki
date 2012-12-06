@@ -20,3 +20,12 @@ The features available on this console as illustrated on this page:
 
 * The home page of the web-console is available at `http://<server host>:8182` when the Trooper Batch profile runtime is started.
 ![Console Home Page](https://github.com/regunathb/Trooper/raw/master/docs/Batch%20web%20console%20home.png)
+
+* The Job listing page displays all jobs that have been detected and loaded (from `spring-batch-config.xml` files) by Trooper Batch profile runtime.
+![Jobs listing](https://github.com/regunathb/Trooper/raw/master/docs/Jobs%20listing.png)
+
+* The Job launch page allows manual triggering of deployed batch jobs.
+![Manual Job Trigger](https://github.com/regunathb/Trooper/raw/master/docs/Job%20launch.png)
+
+* The Job executions listing page lists executions of individual jobs.
+![Job Executions](https://github.com/regunathb/Trooper/raw/master/docs/Job%20and%20job%20executions.png)
