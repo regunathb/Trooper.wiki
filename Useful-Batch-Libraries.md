@@ -8,8 +8,8 @@ Batch jobs written on the Trooper runtime may be scheduled for distributed execu
 ```xml
 <dependency>
     <groupId>org.trpr</groupId>
-    <artifactId>batch-HA</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <artifactId>batch-ha</artifactId>
+    <version>1.0.0</version>
 </dependency>
 ```
 
