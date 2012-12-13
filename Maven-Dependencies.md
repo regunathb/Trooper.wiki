@@ -47,21 +47,26 @@ Version of these artifacts map to stable releases. For e.g. **1.0.0** for Versio
 | org.trpr    | batch-ha   |     High-availability wrapper for Trooper batch jobs
 
 
-### RabbitMQ Mule Connector 
-Version of this artifact is : **2.2.1**. See [[RabbitMQ-Mule-Connector]]
-| GroupID/Org | ArtifactID/Name | Description |
-|:------------|:----------------|:------------|
-| org.mule.transports    | mule-transport-rabbitmq   |     Mule 2.x compliant RabbitMQ transport
-
 ### RabbitMQ Publish-Subscribe
+
 See [[Message-Publish-Subscribe]]
+
 | GroupID/Org | ArtifactID/Name | Description |
 |:------------|:----------------|:------------|
 | org.trpr    | integration-rabbitmq   |     An implementation of the messaging integration API using RabbitMQ.
 
 ### Data-access Providers artifacts
+
 See [[Persistence-Providers]]
+
 | GroupID/Org | ArtifactID/Name | Description |
 |:------------|:----------------|:------------|
 | org.trpr    | dataaccess-orm   |  RDBMS persistence provider built over Hibernate ORM library   
 | org.trpr    | dataaccess-hbase   |    Hadoop HBase persistence provider built over the HBase Java client library. 
+
+### RabbitMQ Mule Connector 
+Version of this artifact is : **2.2.1**. See [[RabbitMQ-Mule-Connector]]
+
+| GroupID/Org | ArtifactID/Name | Description |
+|:------------|:----------------|:------------|
+| org.mule.transports    | mule-transport-rabbitmq   |     Mule 2.x compliant RabbitMQ transport
