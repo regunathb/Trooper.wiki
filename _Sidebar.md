@@ -2,6 +2,7 @@
 * [Trooper Wiki Home](https://github.com/regunathb/Trooper/wiki)
 * [[Getting Started]]
 * [[Trooper Design]]
+* [[Maven Dependencies]]
 * [[Build and run examples]]
 * [[Writing Batch jobs in Trooper]]
     * [[Trooper Batch Web Console]]
