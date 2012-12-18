@@ -31,3 +31,4 @@ The `serviceContext` bean referenced here (and other common service framework be
 `/serviceframework-core/src/main/resources/packaged/common-spring-services-config.xml` and loaded from classpath during Trooper service profile runtime start up.
 
 ### Testing a service
+The Trooper Service runtime provides a convenient way to test services. This is useful during development when one needs to make changes and run the service repeatedly a number of times. The service client is used to test service implementations. It is a command line utility that accepts the Trooper bootstrap.xml, the service name (version is resolved to latest) , request-response class names and the path to the service request XML/JSON file. See "Testing services (Service profile)" section in [Build and run examples](https://github.com/regunathb/Trooper/wiki/Build-and-run-examples)
