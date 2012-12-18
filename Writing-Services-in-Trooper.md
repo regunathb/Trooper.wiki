@@ -18,3 +18,16 @@ Service implementations are required to follow these guidelines:
 * Define the service vocabulary i.e. request-response objects. The preferred way to do this in Trooper is to define these as XML schemas (XSD files). The XSD files are compiled to produce Java representations of the request-response objects.
 * Create a project (optional) to contain the service vocabulary files i.e. XSD files. Check the Trooper [example-models](https://github.com/regunathb/Trooper/tree/master/examples/example-models). This project, when built, produces the Java equivalents for the schema defined objects.
 * Write a POJO that implements `org.trpr.platform.servicefw.spi.Service` interface. Alternatively, extend `org.trpr.platform.servicefw.impl.SimpleAbstractServiceImpl` and benefit from features like monitoring. See `org.trpr.example.service.greeting.SimpleGreetingService` for example. Sample services are available in Trooper [example-services](https://github.com/regunathb/Trooper/tree/master/examples/example-services)
+* Configure the service as a Spring bean in a file by name `spring-services-config.xml`. Bean id follows the naming convention : `<service name>_<major version>.<minor version>` Snippet from [example service configuration](https://github.com/regunathb/Trooper/blob/master/examples/example-services/src/main/resources/external/spring-services-config.xml) is shown below:
+```xml
+<beans>
+    <!-- The reference implementation services -->
+    <bean id="simpleGreetingService_1.0" class="org.trpr.example.service.greeting.SimpleGreetingService">
+        <property name="serviceContext" ref="serviceContext" />
+    </bean>	
+</beans>
+```
+The `serviceContext` bean referenced here (and other common service framework beans) are defined in 
+`/serviceframework-core/src/main/resources/packaged/common-spring-services-config.xml` and loaded from classpath during Trooper service profile runtime start up.
+
+### Testing a service
