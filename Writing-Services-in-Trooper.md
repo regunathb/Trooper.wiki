@@ -10,3 +10,11 @@ Service is one of the supported runtime profiles in Trooper. This means the foll
 * Integration with Trooper libraries for Event publishing, JMX notifications, Data transformation to XML and JSON.
 
 ### Implement and configure a service
+
+A Trooper service, by definition, is stateless abstraction of functionality that follows a request-response interaction model. The Request and Response objects define the service vocabulary and the service interface provides a single standard, known method for invocation. 
+
+Service implementations are required to follow these guidelines:
+
+* Define the service vocabulary i.e. request-response objects. The preferred way to do this in Trooper is to define these as XML schemas (XSD files). The XSD files are compiled to produce Java representations of the request-response objects.
+* Create a project (optional) to contain the service vocabulary files i.e. XSD files. Check the Trooper [example-models](https://github.com/regunathb/Trooper/tree/master/examples/example-models). This project, when built, produces the Java equivalents for the schema defined objects.
+* Write a POJO that implements `org.trpr.platform.servicefw.spi.Service` interface. Alternatively, extend `org.trpr.platform.servicefw.impl.SimpleAbstractServiceImpl` and benefit from features like monitoring. See `org.trpr.example.service.greeting.SimpleGreetingService` for example. Sample services are available in Trooper [example-services](https://github.com/regunathb/Trooper/tree/master/examples/example-services)
