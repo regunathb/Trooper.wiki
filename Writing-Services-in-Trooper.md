@@ -41,6 +41,7 @@ A Service Context is available to every Trooper service for it to interact with 
 ### Service Statistics
 The Service runtime profile exposes basic service statistics via JMX and is accessible on the console via the navigation path : `spring.application --> Trooper --> Service-Statistics --> ServiceStatisticsGatherer-Test_Runtime`. The console displays statistics for each deployed service (service beans deployed in `spring-services-config.xml` that have been located and loaded by Trooper) like below:
 
+![Service Statistics](https://github.com/regunathb/Trooper/raw/master/docs/Service%20statistics.png)
 
 ## Trooper Task Framework
 
