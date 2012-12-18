@@ -34,8 +34,13 @@ The `serviceContext` bean referenced here (and other common service framework be
 The Trooper Service runtime provides a convenient way to test services. This is useful during development when one needs to make changes and run the service repeatedly a number of times. The service client is used to test service implementations. It is a command line utility that accepts the Trooper bootstrap.xml, the service name (version is resolved to latest) , request-response class names and the path to the service request XML/JSON file. See "Testing services (Service profile)" section in [Build and run examples](https://github.com/regunathb/Trooper/wiki/Build-and-run-examples)
 
 ### Service Context
+A Service Context is available to every Trooper service for it to interact with the service container. This context is intended to be similar to a ServletContext in a servlet container. Useful behavior provided by the `org.trpr.platform.servicefw.ServiceContext` include:
+* Methods for publishing service events, alerts and notifications. Destinations for these events are pre-defined while the event payload is service specific. A service may therefore publish an alert using data from the last executed service request for example. 
+* Methods to query the container. This may include in future the domain that a service belongs to, check-pointing support in the container, tracking service chaining path etc. 
 
 ### Service Statistics
+The Service runtime profile exposes basic service statistics via JMX and is accessible on the console via the navigation path : `spring.application --> Trooper --> Service-Statistics --> ServiceStatisticsGatherer-Test_Runtime`. The console displays statistics for each deployed service (service beans deployed in `spring-services-config.xml` that have been located and loaded by Trooper) like below:
+
 
 ## Trooper Task Framework
 
