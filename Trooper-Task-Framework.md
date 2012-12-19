@@ -3,6 +3,12 @@ The Trooper Task Framework defines a contract and implementation for breaking up
 The Trooper service examples demonstrate use of the Task framework to implement services. See [GreetingService (Service implemented using Tasks)](https://github.com/regunathb/Trooper/blob/master/examples/example-services/src/main/java/org/trpr/example/service/greeting/GreetingService.java) for sample use. 
 The Trooper Validation Framework is implemented using a subset of the Task Framework classes. See `org.trpr.platform.spi.validation` package classes in the [platform-task](https://github.com/regunathb/Trooper/tree/master/platform-task) project.
 
+## Maven artifacts
+
+| GroupID/Org | ArtifactID/Name | Description |
+|:------------|:----------------|:------------|
+| org.trpr    | platform-task   |     The Task framework project. Contains all API and a few default implementations      
+
 ## Key Task Framework Interfaces
 
 ### Task
@@ -28,3 +34,9 @@ _The TaskData defines an implementation for passing data used in execution of a 
 
 ### TaskResult
 The TaskResult holds results from execution of an individual Task. It in turn contains an ExecutionSummary that is a composite data structure of execution result code, severity and relevant message. It also holds the business entities used in task execution.
+
+## Examples
+The following examples in Trooper use the Task Framework :
+* Service implemented using Tasks : [GreetingService](https://github.com/regunathb/Trooper/blob/master/examples/example-services/src/main/java/org/trpr/example/service/greeting/GreetingService.java)
+* Task using Validation Framework : [GreetingTask](https://github.com/regunathb/Trooper/blob/master/examples/example-services/src/main/java/org/trpr/example/service/greeting/GreetingTask.java)
+* Task using Resource : [ComplexEventProcessing Task](https://github.com/regunathb/Trooper/blob/master/examples/example-seda-cep/src/main/java/org/trpr/example/service/cep/CEPTask.java)
