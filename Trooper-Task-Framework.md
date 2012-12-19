@@ -7,7 +7,7 @@ The Trooper Validation Framework is implemented using a subset of the Task Frame
 
 | GroupID/Org | ArtifactID/Name | Description |
 |:------------|:----------------|:------------|
-| org.trpr    | platform-task   |     The Task framework project. Contains all API and a few default implementations      
+| org.trpr    | platform-task   |     The Task framework project. Contains API and a few default implementations      
 
 ## Key Task Framework Interfaces
 
