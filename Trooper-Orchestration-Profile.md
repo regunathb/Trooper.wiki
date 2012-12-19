@@ -1,5 +1,6 @@
 The Trooper Orchestration Profile enables chaining of a number of execution stages in a manner reminiscent of workflows. Each stage is implemented as a Trooper Service (see [[Writing-Services-in-Trooper]]) and this in turn means any Trooper service can participate in a workflow, with transformation and routing implemented outside the service.
-Orchestration in Trooper is defined in a XML based DSL using Mule (http://www.mulesoft.org/) as the underlying technology. Mule is embedded into the Trooper runtime using Spring DI as a light-weight object broker.
+
+Orchestration in Trooper is defined in a XML based DSL using Mule (http://www.mulesoft.org/) as the underlying technology. Mule is embedded into the Trooper runtime using Spring DI as a light-weight object broker. Mule is therefore not used as a conventional ESB, but rather as an implementation of the SEDA architecture pattern (http://en.wikipedia.org/wiki/Staged_event-driven_architecture) for distributed parallel processing.
 
 ## SEDA (Staged Event Driven Architecture)
 A diagrammatic representation of the SEDA model used by Trooper is shown below:
