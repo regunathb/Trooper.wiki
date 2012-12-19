@@ -2,6 +2,12 @@ The Trooper Orchestration Profile enables chaining of a number of execution stag
 
 Orchestration in Trooper is defined in a XML based DSL using Mule (http://www.mulesoft.org/) as the underlying technology. Mule is embedded into the Trooper runtime using Spring DI as a light-weight object broker. Mule is therefore not used as a conventional ESB, but rather as an implementation of the SEDA architecture pattern (http://en.wikipedia.org/wiki/Staged_event-driven_architecture) for distributed parallel processing.
 
+## Maven artifacts
+
+| GroupID/Org | ArtifactID/Name | Description |
+|:------------|:----------------|:------------|
+| org.trpr    | serviceframework-seda   |    The Service Orchestration Profile implementation. Includes the Trooper add-ons for this profile.      
+
 ## SEDA (Staged Event Driven Architecture)
 A diagrammatic representation of the SEDA model used by Trooper is shown below:
 
@@ -15,7 +21,8 @@ The orchestration profile provides the following to its users:
 * Implementation of Convention-Over-Configuration practices to ease development, deployment
 
 ## Trooper add-ons
-* Exception routing as JMX notifications - Trooper provides an Exception handling strategy implementation ('org.trpr.platform.seda.impl.mule.exceptionhandling.ServiceExceptionStrategy') that forwards error details as JMX notifications. 
+* Exception routing as JMX notifications - Trooper provides an Exception handling strategy implementation (`org.trpr.platform.seda.impl.mule.exceptionhandling.ServiceExceptionStrategy`) that forwards error details as JMX notifications. 
 * RabbitMQ transport - Trooper provides a Mule 2.x interface compliant transport implementation for RabbitMQ 2.x. See [[RabbitMQ-Mule-Connector]] 
-* Service response filtering router - To filter out error service responses in the orchestration flow. Externalizes chaining logic from services, thereby making it self-contained. See 'org.trpr.platform.seda.impl.mule.router.ErrorResponseFilteringRouter'
+* Service response filtering router - To filter out error service responses in the orchestration flow. Externalizes chaining logic from services, thereby making it self-contained. See `org.trpr.platform.seda.impl.mule.router.ErrorResponseFilteringRouter`
+* Check-pointing in workflow - 
  
