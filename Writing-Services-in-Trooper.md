@@ -44,5 +44,7 @@ The Service runtime profile exposes basic service statistics via JMX and is acce
 ![Service Statistics](https://github.com/regunathb/Trooper/raw/master/docs/Service%20statistics.png)
 
 ## Trooper Task Framework
+The Trooper Task framework defines a contract and implementation for decomposing functionality into sub-units of work that may then be executed locally or distributed. Trooper service examples demonstrate use of the Task framework to implement services. See [[Trooper Task Framework]] for design details and [GreetingService (Service implemented using Tasks)](https://github.com/regunathb/Trooper/blob/master/examples/example-services/src/main/java/org/trpr/example/service/greeting/GreetingService.java) for sample use.
 
 ## Trooper Orchestration Profile
+The Trooper Orchestration Profile enables chaining of a number of execution stages in a manner reminiscent of workflows. Each stage is implemented as a Trooper Service and this in turn means any Trooper service can participate in a workflow, with transformation and routing implemented outside the service. See [[Trooper Orchestration Profile]] for design details and examples. 
