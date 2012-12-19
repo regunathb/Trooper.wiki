@@ -15,3 +15,7 @@ The orchestration profile provides the following to its users:
 * Implementation of Convention-Over-Configuration practices to ease development, deployment
 
 ## Trooper add-ons
+* Exception routing as JMX notifications - Trooper provides an Exception handling strategy implementation ('org.trpr.platform.seda.impl.mule.exceptionhandling.ServiceExceptionStrategy') that forwards error details as JMX notifications. 
+* RabbitMQ transport - Trooper provides a Mule 2.x interface compliant transport implementation for RabbitMQ 2.x. See [[RabbitMQ-Mule-Connector]] 
+* Service response filtering router - To filter out error service responses in the orchestration flow. Externalizes chaining logic from services, thereby making it self-contained. See 'org.trpr.platform.seda.impl.mule.router.ErrorResponseFilteringRouter'
+ 
