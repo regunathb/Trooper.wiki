@@ -7,4 +7,11 @@ A diagrammatic representation of the SEDA model used by Trooper is shown below:
 
 ![SEDA model](https://github.com/regunathb/Trooper/raw/master/docs/SEDA%20model.jpg)
 
+## Profile characteristics
+The orchestration profile provides the following to its users:
+* Provision for modular development, testing and deployment of workflows and services
+* Life-cycle management of workflows, configuration refresh using administrative console(s)
+* Compile-and-run support for all orchestration profile features - does not require any packaging for deployment and testing thereby saving development time, providing for easier debugging (via standard break-points in IDEs)
+* Implementation of Convention-Over-Configuration practices to ease development, deployment
+
 ## Trooper add-ons
