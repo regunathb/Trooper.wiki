@@ -1,6 +1,7 @@
 The Trooper Task Framework defines a contract and implementation for breaking up functionality to be executed as a set of smaller units of work or tasks.
 
-The Trooper service examples demonstrate use of the Task framework to implement services. See [GreetingService (Service implemented using Tasks)](https://github.com/regunathb/Trooper/blob/master/examples/example-services/src/main/java/org/trpr/example/service/greeting/GreetingService.java) for sample use.
+The Trooper service examples demonstrate use of the Task framework to implement services. See [GreetingService (Service implemented using Tasks)](https://github.com/regunathb/Trooper/blob/master/examples/example-services/src/main/java/org/trpr/example/service/greeting/GreetingService.java) for sample use. 
+The Trooper Validation Framework is implemented using a subset of the Task Framework classes. See `org.trpr.platform.spi.validation` package classes in the [platform-task](https://github.com/regunathb/Trooper/tree/master/platform-task) project.
 
 ## Key Task Framework Interfaces
 
@@ -15,3 +16,15 @@ This interface defines methods to define proxies and serialized form, suitable f
 
 ### TaskManager
 Defines an interface for executing tasks. Task managers execute the given tasks locally or leverage frameworks that support different topologies for execution like compute-grids : distributed, asynchronous, parallel execution.
+
+### TaskContext
+Defines an interface for Tasks to communicate with the execution environment/container. The context provides methods to publish events and query for results from prior task executions.
+
+## Key Task Framework Classes
+
+### TaskData
+Javadoc for this class says this:
+_The TaskData defines an implementation for passing data used in execution of a Task. In its most basic form, the TaskData provides for one or more BusinessEntity and a set of Resource instances_
+
+### TaskResult
+The TaskResult holds results from execution of an individual Task. It in turn contains an ExecutionSummary that is a composite data structure of execution result code, severity and relevant message. It also holds the business entities used in task execution.
