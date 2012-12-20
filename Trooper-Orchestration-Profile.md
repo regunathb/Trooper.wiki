@@ -24,5 +24,8 @@ The orchestration profile provides the following to its users:
 * Exception routing as JMX notifications - Trooper provides an Exception handling strategy implementation (`org.trpr.platform.seda.impl.mule.exceptionhandling.ServiceExceptionStrategy`) that forwards error details as JMX notifications. 
 * RabbitMQ transport - Trooper provides a Mule 2.x interface compliant transport implementation for RabbitMQ 2.x. See [[RabbitMQ-Mule-Connector]] 
 * Service response filtering router - To filter out error service responses in the orchestration flow. Externalizes chaining logic from services, thereby making it self-contained. See `org.trpr.platform.seda.impl.mule.router.ErrorResponseFilteringRouter`
-* Check-pointing in workflow - 
- 
+* Check-pointing in workflow - Long drawn orchestrations can span time, process and machine boundaries. Check-pointing intermediate state allows for recovery from intermediate failures in stage execution. Trooper provides check-pointing API and an AOP (Aspect oriented Programming) implementation where the check-pointing data and data store can be application specific (using the Trooper [[Persistence-Framework]]). See `org.trpr.platform.seda.api.checkpointing.StageExecutionEvaluator` and `org.trpr.platform.seda.aop.SedaStageCheckpointingInterceptor`
+
+### Implement and configure a workflow/orchestration
+
+### Testing a workflow/orchestration 
