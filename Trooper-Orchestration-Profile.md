@@ -27,6 +27,43 @@ The orchestration profile provides the following to its users:
 * Check-pointing in workflow - Long drawn orchestrations can span time, process and machine boundaries. Check-pointing intermediate state allows for recovery from intermediate failures in stage execution. Trooper provides check-pointing API and an AOP (Aspect oriented Programming) implementation where the check-pointing data and data store can be application specific (using the Trooper [[Persistence-Framework]]). See `org.trpr.platform.seda.api.checkpointing.StageExecutionEvaluator` and `org.trpr.platform.seda.aop.SedaStageCheckpointingInterceptor`
 
 ### Implement and configure a workflow/orchestration
+Trooper Orchestration Profile builds on top of Mule (http://www.mulesoft.org/) and its integration with Spring. Stages, written as Services, are chained using Mule configuration files. Mule Transformer (http://www.mulesoft.org/documentation-3.2/display/MULE2USER/Using+Transformers) interface implementations translate Service Response from one Stage into Service Request for the next. Refer to the [Mule Documentation](http://www.mulesoft.org/mule-documentation) for more details.
+
+Trooper enables separation between services and stages by adopting the following approaches to configuration :
+* Services are defined as Spring beans in `spring-services-config.xml`. Bean id follows the naming convention : `<service name>_<major version>.<minor version>`
+* Service aka Stage chaining is defined in `mule-config.xml` using Mule XML directives. A simplified sample is shown below:
+```xml
+<!-- Stripped down sample Mule model demonstrating chaining of Trooper services -->
+<model name="greetingModel">
+    <service name="GreetingMuleService">
+        <inbound>
+            <inbound-endpoint ref="GreetingInputEndpoint" transformer-refs="EarthlingToGreetingServiceRequest"/>
+        </inbound>
+        <pooled-component
+            <method-entry-point-resolver>
+                <include-entry-point method="processRequest" />
+            </method-entry-point-resolver>
+            <!-- This bean is defined in spring-services-config.xml of this project -->
+                <spring-object bean="greetingService_1.0" />
+        </pooled-component>
+        <outbound>
+            <outbound-endpoint ref="EchoInputEndpoint"/>					
+        </outbound>
+    </service>
+    <service name="EchoMuleService">
+        <inbound>
+            <inbound-endpoint ref="EchoInputEndpoint" transformer-refs="ServiceResponseToEchoServiceRequest"/>
+        </inbound>
+        <pooled-component>
+            <method-entry-point-resolver>
+                <include-entry-point method="processRequest" />
+            </method-entry-point-resolver>
+            <!-- This bean is defined in spring-services-config.xml of this project -->
+            <spring-object bean="echoService_1.0" />
+        </pooled-component>
+    </service>
+</model>
+```
 
 ### Testing a workflow/orchestration 
 
