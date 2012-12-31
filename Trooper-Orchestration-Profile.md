@@ -79,6 +79,7 @@ Checkpointing is implemented in this sample using AOP and an RDBMS provider for 
 ```xml
 <!-- AOP proxying of the service beans. Used for checkpointing stage execution status in the RDBMS -->
 <bean id="serviceCheckpointingInterceptor" class="org.trpr.platform.seda.aop.SedaStageCheckpointingInterceptor">
+    <property name="serviceContext" ref="serviceContext" />
     <property name="stageExecutionEvaluator" ref="greetingStageExecutionEvaluator" />
     <property name="persistenceManager" ref="greetingPersistenceManager" />
 </bean>
