@@ -40,6 +40,9 @@ The required behavior is to be able to trigger execution of a job, independent o
 * **Out of turn execution post deployment** : The [[Trooper Batch Web Console]] provides a UI to trigger job execution as shown below:
 ![Manual Job Triggering](https://github.com/regunathb/Trooper/raw/master/docs/Job%20launch.png)
 
+### Deploying a Batch job
+Trooper provides a web based Job Configuration console, which can be used to dynamically add new jobs, add dependencies, and edit existing jobs.
+
 ### Trooper Batch Web Console
 The [[Trooper Batch Web Console]] is a web-based console available to primarily monitor job executions. It also provides ability to manually trigger deployed jobs. Note that this console is enabled only when the Trooper runtime is started in `server` mode in `bootstrap.xml`.
 
