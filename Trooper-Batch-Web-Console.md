@@ -43,13 +43,13 @@ The features available on this console as illustrated on this page. Data from ea
 * The Failed Step Partition page displays details of failed step partitions for individual jobs. Stack trace of the exception that caused the failure is also displayed.
 ![Failed Step Partitions](https://github.com/regunathb/Trooper/raw/master/docs/Failed%20step%20partition.png)
 
-## Job Configuration
+### Job Configuration
 
 * Job Configuration menu home:
 
 ![Job config console](https://github.com/devashishshankar/Trooper/raw/master/docs/Job%20configuration%20console.png)
 
-* Job configuration of a job:
+* View job configuration:
 
 ![View job config](https://github.com/devashishshankar/Trooper/raw/master/docs/view%20job%20config.png)
 
