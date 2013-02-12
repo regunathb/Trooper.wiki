@@ -44,7 +44,7 @@ Leader Election among all running batch instances for a batch job is done on the
 
 **Server mode**
 
-When running HA Jobs in server mode, all the Job hosts are kept in sync. Thus, modification of an HA Job or addition of a new HA Job in any one of the Job host will push it automatically to all the Job hosts linked to the same Zookeeper server. Also in the console, the list of servers to which a job is deployed will be displayed. Console and configuration pages of all these job hosts will also be accessible.
+When running HA Jobs in server mode, all the Job hosts are kept in sync. Thus, modification of an HA Job or addition of a new HA Job in any one of the Job host pushes it automatically to all the Job hosts linked to the same Zookeeper server. Also in the console, the list of servers to which a job is deployed is displayed. Console and configuration pages of all these job hosts are accessible.
 
 ![HA mode](https://github.com/devashishshankar/Trooper/raw/master/docs/HA%20mode.png)
 
