@@ -1,4 +1,4 @@
-The Trooper Batch Web Console is a web-based console available to primarily monitor job executions. It also provides ability to manually trigger deployed jobs. Note that this console is enabled only when the Trooper runtime is started in `server` mode in `bootstrap.xml` as shown below:
+The Trooper Batch Web Console is a web-based console available to primarily monitor job executions. It also provides ability to manually trigger deployed jobs. Job configuration menu can be used for dynamic deployment and modification of jobs. Note that this console is enabled only when the Trooper runtime is started in `server` mode in `bootstrap.xml` as shown below:
 
 ```xml
 <beans>
@@ -42,3 +42,17 @@ The features available on this console as illustrated on this page. Data from ea
 
 * The Failed Step Partition page displays details of failed step partitions for individual jobs. Stack trace of the exception that caused the failure is also displayed.
 ![Failed Step Partitions](https://github.com/regunathb/Trooper/raw/master/docs/Failed%20step%20partition.png)
+
+## Job Configuration
+
+* Job Configuration menu home:
+
+![Job config console](https://github.com/devashishshankar/Trooper/raw/master/docs/Job%20configuration%20console.png)
+
+* Job configuration of a job:
+
+![View job config](https://github.com/devashishshankar/Trooper/raw/master/docs/view%20job%20config.png)
+
+* Job edit page:
+
+![Edit job config](https://github.com/devashishshankar/Trooper/raw/master/docs/Edit%20job%20config.png)
