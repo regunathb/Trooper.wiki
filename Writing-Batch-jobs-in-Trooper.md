@@ -7,6 +7,7 @@ Batch is one of the supported runtime profiles in Trooper. This means the follow
 * Life-cycle management of batch jobs, configuration refresh using administrative console(s).
 * Compile-and-run support for all batch profile features - does not require any packaging for deployment and testing thereby saving development time, providing for easier debugging (via standard break-points in IDEs)  
 * Implementation of Convention-Over-Configuration practices to ease development, deployment
+* High Availability wrapper has the ability to sync all the jobs in every job host
 
 ### Implement and configure a batch job
 Trooper batch profile builds on the capabilities of Spring Batch (http://static.springsource.org/spring-batch/). All batch jobs and its sub-components written in Trooper therefore implement Spring Batch interfaces. Refer to the excellent documentation here (http://static.springsource.org/spring-batch/reference/html/index.html) to understand job design and the options to implement one. 
