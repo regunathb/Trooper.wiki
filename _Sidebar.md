@@ -5,6 +5,7 @@
 * [[Maven Dependencies]]
 * [[Build and run examples]]
 * [[Writing-Services-in-Trooper]]
+    * [[Trooper Services Web Console]]
     * [[Trooper Task Framework]]
     * [[Trooper Orchestration Profile]]
 * [[Writing Batch jobs in Trooper]]
