@@ -46,6 +46,7 @@ The Service runtime profile exposes service statistics via JMX and is accessible
 ![Service Statistics](https://github.com/regunathb/Trooper/raw/master/docs/Service%20statistics.png)
 
 These service statistics are even visible through Trooper Services Web Console. We recommend using the JSON output of these metrics (using the web console), if you want to programatically gather the Service metrics. See (https://github.com/regunathb/Trooper/wiki/Trooper-Services-Web-Console) for details.
+![Web console statistics] (https://raw.github.com/regunathb/Trooper/master/docs/services%20listing.png)
 
 ### Notifactions based on Metrics
 Trooper Services profile enables you to define custom rules regarding the metrics. The rules are based on MVEL (http://mvel.codehaus.org/). When any of the rule is matched (evaluated as true), a notification is sent to a user defined listener class. You can define rules, such as ``` greetingService_1.0.p50ResponseTime > 200 ```. This rule will result in a notification if the P50 Response Time of greetingService excceds 200 ms.
