@@ -9,8 +9,29 @@ Trooper uses RabbitMQ 2.8.x that in turn requires the Erlang R15B01 runtime. The
 * Erlang : [Erlang download](https://www.erlang-solutions.com/downloads/download-erlang-otp)
 * RabbitMQ :  [RabbitMQ 2.8.5 download](http://www.rabbitmq.com/releases/rabbitmq-server/v2.8.5/)
 
-## Building Orchestration profile example
 
+## Quick way to get started
+(Use this guide if you don't want to checkout the whole source and just want a quick way to get started with Trooper Batch or Service (SEDA) profile. Skip this section if you want to checkout the whole source and build them)
+
+* Clone (or Download) all projects in: (https://github.com/regunathb/Trooper/tree/master/examples)
+
+* (Optional) Import them as projects in your IDE
+
+* Now cd to the corresponding example project. ('example-batch' for Batch Profile, 'example-seda' for Service Framework). For batch: `cd example-batch`
+
+* `mvn clean install`
+
+* You can optionally use: `mvn eclipse:eclipse` or `mvn idea:idea` (depending on your IDE) to resolve the dependencies and create your project file
+
+* To run the batch profile, create a Run Configuration. The project/module name should be: 'example-batch'. Main class should be: "org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher". As an argument pass it absolute path to bootstrap.xml (This is present in example-batch/src/main/resources/external)
+
+* To run the service profile, create a Run Configuration. The project/module name should be: 'example-seda'. Main class should be: "org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher". As an argument pass it absolute path to bootstrap.xml (This is present in example-seda/src/main/resources/external)
+
+* You should see the Console running at: localhost:8182 (for batch profile) or localhost:8184 (for service profile)
+
+* You can modify the example projects or create your own projects (using example projects as a template)
+
+## Building Orchestration profile example using source
 The Orchestration profile example depends on a number of other Trooper projects. All dependencies are listed in the project's pom file. An easy-to-use build file that builds all dependencies is available as:
 
 `
@@ -44,8 +65,7 @@ This extract from the Maven Reactor build order lists dependencies among various
 [INFO] Trooper Examples               - Umbrella project for building Trooper Orchestration examples
 ```
 
-## Building Batch profile example
-
+## Building Batch profile example using source
 The Batch profile example depends on a number of other Trooper projects. All dependencies are listed in the project's pom file. An easy-to-use build file that builds all dependencies is available as:
 
 `
