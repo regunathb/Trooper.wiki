@@ -13,7 +13,7 @@ This Maven artifact uses a naming convention that is consistent with other Mule 
 
 | GroupID/Org | ArtifactID/Name | Version |
 |:------------|:----------------|:------------|
-| org.mule.transports    | mule-transport-rabbitmq   |  2.2.1           
+| org.mule.transports    | mule-transport-rabbitmq   |  2.2.2           
 
 ## Building the transport
 * git clone Trooper
