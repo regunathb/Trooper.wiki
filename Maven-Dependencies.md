@@ -65,7 +65,7 @@ See [[Persistence-Providers]]
 | org.trpr    | dataaccess-hbase   |    Hadoop HBase persistence provider built over the HBase Java client library. 
 
 ### RabbitMQ Mule Connector 
-Version of this artifact is : **2.2.1**. See [[RabbitMQ-Mule-Connector]]
+Version of this artifact is : **2.2.3**. See [[RabbitMQ-Mule-Connector]]
 
 | GroupID/Org | ArtifactID/Name | Description |
 |:------------|:----------------|:------------|
