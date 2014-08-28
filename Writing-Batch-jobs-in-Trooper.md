@@ -8,6 +8,7 @@ Batch is one of the supported runtime profiles in Trooper. This means the follow
 * Compile-and-run support for all batch profile features - does not require any packaging for deployment and testing thereby saving development time, providing for easier debugging (via standard break-points in IDEs)  
 * Implementation of Convention-Over-Configuration practices to ease development, deployment
 * High Availability wrapper has the ability to sync all the jobs in every job host
+* Supports job chaining i.e. completion of execution of one job triggers another configured job for execution
 
 ### Implement and configure a batch job
 Trooper batch profile builds on the capabilities of Spring Batch (http://static.springsource.org/spring-batch/). All batch jobs and its sub-components written in Trooper therefore implement Spring Batch interfaces. Refer to the excellent documentation here (http://static.springsource.org/spring-batch/reference/html/index.html) to understand job design and the options to implement one. 
@@ -60,6 +61,18 @@ Note:
 
 * **Adding a new Job**:
 A new job can be added by uploading its spring batch configuration file. Upload the file by clicking on the "Choose file" option in front of "Add new job". This takes you to the Job edit page. The spring batch file can be modified here and dependency JARs can be uploaded. Click on the "Save Changes" button to deploy the job.
+
+* **Job Chaining**:
+A job can be scheduled to execute after another completes execution. You can defined a trigger that specifies the job to "follow" and Trooper batch fires this job once for every completion of execution of the job being followed. Sample trigger configuration for job chaining:
+
+```xml
+<bean id="greetingFollowTrigger" class="org.trpr.platform.batch.impl.quartz.JobCompletionTriggerBean">
+    <property name="followJob" value="shellTaskletsJob" />
+    <property name="startDelay" value="5000" />
+    <property name="jobDetail" ref="greetingFollowJobDetailBean" />
+</bean>
+```
+A complete `spring-batch-config.xml` example that demonstrates job chaining is available here : [Job Chaining Sample](https://github.com/regunathb/Trooper/blob/master/examples/example-batch/src/main/resources/external/greetingFollowJob/spring-batch-config.xml)
  
 ### Testing a batch job
 The Trooper Batch runtime provides a convenient way to test batch jobs. This is useful during development when one needs to make changes and run the job repeatedly a number of times. Waiting for cron triggers to fire (default behavior for deployment in test and production environments) can be frustrating.
