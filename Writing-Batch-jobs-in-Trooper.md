@@ -73,6 +73,8 @@ A job can be scheduled to execute after another completes execution. You can def
 </bean>
 ```
 A complete `spring-batch-config.xml` example that demonstrates job chaining is available here : [Job Chaining Sample](https://github.com/regunathb/Trooper/blob/master/examples/example-batch/src/main/resources/external/greetingFollowJob/spring-batch-config.xml)
+
+The "Next Fire Time" displayed on the batch web console for Job completion triggers is indicative of the earliest fire time and set to the trigger of the job being followed. In practice, the actual fire time will be later and determined by time taken for executing the job being followed.
  
 ### Testing a batch job
 The Trooper Batch runtime provides a convenient way to test batch jobs. This is useful during development when one needs to make changes and run the job repeatedly a number of times. Waiting for cron triggers to fire (default behavior for deployment in test and production environments) can be frustrating.
