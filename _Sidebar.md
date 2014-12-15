@@ -2,6 +2,7 @@
 * [Trooper Wiki Home](https://github.com/regunathb/Trooper/wiki)
 * [[Getting Started]]
 * [[Trooper Design]]
+* [[Bootstrap Extensions]]
 * [[Maven Dependencies]]
 * [[Build and run examples]]
 * [[Writing-Services-in-Trooper]]
