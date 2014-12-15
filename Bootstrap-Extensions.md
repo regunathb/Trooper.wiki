@@ -24,3 +24,5 @@ Bootstrap extensions are defined and used as explained below:
     </bean>
 </beans>
 ```
+
+In the above example, the file `jetty-config.xml` contains bean definitions for bringing up a Jetty instance. This file too needs to be deployed under the Trooper resources location i.e. `/resources/external`. A sample file with Jetty bean definitions : [Embedded Jetty](https://github.com/regunathb/Trooper/blob/master/batch-core/src/main/resources/packaged/common-batch-server-nature-config.xml)
