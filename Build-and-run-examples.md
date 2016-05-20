@@ -110,7 +110,7 @@ mvn eclipse:eclipse
 
 A console based invocation of the sample might look like:
 ```xml
-java -cp <runtime-core classpath> org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher Trooper/runtime-core/src/test/resources/external/bootstrap.xml
+java -cp "<runtime-core classpath>:<any slf4j binding jars>" org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher Trooper/runtime-core/src/test/resources/external/bootstrap.xml
 ```
 
 A successful execution will print the following on console:
@@ -187,7 +187,7 @@ mvn eclipse:eclipse
 
 A console based invocation of the sample might look like:
 ```xml
-java -cp <example-seda classpath> org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher Trooper/examples/example-seda/src/main/resources/external/bootstrap.xml
+java -Dlog4j.configuration=file:<absolute path to log4j.properties> -cp "./target/*:./target/lib/*" org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher ./src/main/resources/external/bootstrap.xml
 ```
 
 A successful execution will print the following on console:
