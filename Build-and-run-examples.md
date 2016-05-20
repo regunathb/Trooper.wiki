@@ -258,7 +258,7 @@ mvn eclipse:eclipse
 
 A console based invocation of the sample might look like:
 ```xml
-java -cp <example-batch classpath> org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher Trooper/examples/example-batch/src/main/resources/external/bootstrap.xml
+java -Dlog4j.configuration=file:<absolute path to log4j.properties> -cp "./target/*:./target/lib/*" org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher ./src/main/resources/external/bootstrap.xml
 ```
 
 A successful execution will print the following on console:
